@@ -1,0 +1,386 @@
+/* =============================================
+   GABRIEL_LP — ESTILO.CSS
+   Página personal con estilo moderno y oscuro
+   ============================================= */
+
+/* --- RESET Y BASE --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --purple:       #7c6aff;
+  --purple-light: #a08bff;
+  --purple-pale:  #c4b5ff;
+  --bg-dark:      #0a0a0f;
+  --bg-card:      #111120;
+  --bg-card2:     #0e0e1a;
+  --border:       #1e1e2e;
+  --text:         #e0e0f0;
+  --text-muted:   #888;
+  --text-dim:     #555;
+  --red:          #ff6b6b;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+/* --- NAVEGACIÓN --- */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-dark);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-family: 'Orbitron', monospace;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--purple);
+  letter-spacing: 3px;
+  padding: 14px 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 14px 20px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  color: var(--purple);
+  border-bottom-color: var(--purple);
+}
+
+/* --- SECCIONES --- */
+.section {
+  display: none;
+  padding: 48px 24px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.section.active {
+  display: block;
+}
+
+.section-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--purple);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* --- PERFIL --- */
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  padding: 20px 0 40px;
+}
+
+/* Avatar */
+.avatar-wrap {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 2px solid var(--purple);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.avatar-wrap:hover {
+  border-color: var(--purple-light);
+  transform: scale(1.04);
+}
+
+.avatar-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-dim);
+}
+
+.avatar-placeholder svg {
+  width: 36px;
+  height: 36px;
+  opacity: 0.5;
+}
+
+.avatar-placeholder span {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+#avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+#photo-input {
+  display: none;
+}
+
+/* Nombre y tag */
+.profile-name {
+  font-family: 'Orbitron', monospace;
+  font-size: 30px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--purple) 0%, var(--purple-light) 50%, var(--purple-pale) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.profile-tag {
+  font-size: 13px;
+  color: var(--purple);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.profile-bio {
+  font-size: 15px;
+  color: #aaa;
+  line-height: 1.75;
+  max-width: 460px;
+}
+
+/* Estadísticas */
+.profile-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 8px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--purple);
+}
+
+.stat-lbl {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+/* --- SKILLS --- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.skill-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.skill-card:hover {
+  border-color: var(--purple);
+  transform: translateY(-2px);
+}
+
+.skill-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #ccc;
+  margin-bottom: 12px;
+}
+
+.skill-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--purple-pale));
+  border-radius: 2px;
+  width: 0%;
+  transition: width 1s ease;
+}
+
+.skill-pct {
+  font-size: 11px;
+  color: var(--purple);
+  margin-top: 8px;
+  font-family: 'Orbitron', monospace;
+}
+
+/* --- SOBRE MÍ --- */
+.about-block {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  line-height: 1.85;
+  color: #aaa;
+  font-size: 15px;
+}
+
+.about-block strong {
+  color: var(--purple-pale);
+}
+
+/* --- JUEGO --- */
+.game-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+}
+
+.game-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--purple);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.game-hud {
+  display: flex;
+  gap: 32px;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.game-hud strong {
+  color: var(--purple);
+  font-weight: 700;
+}
+
+#gameCanvas {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #080810;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.btn-start {
+  background: linear-gradient(135deg, var(--purple), var(--purple-light));
+  border: none;
+  color: #fff;
+  font-family: 'Orbitron', monospace;
+  font-size: 13px;
+  padding: 11px 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  letter-spacing: 1.5px;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn-start:hover { opacity: 0.88; }
+.btn-start:active { transform: scale(0.97); }
+
+/* D-Pad */
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 46px);
+  grid-template-rows: repeat(3, 46px);
+  gap: 5px;
+}
+
+.dpad-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  transition: background 0.1s, color 0.1s, border-color 0.1s;
+  user-select: none;
+}
+
+.dpad-btn:hover,
+.dpad-btn:active {
+  background: rgba(124, 106, 255, 0.15);
+  color: var(--purple);
+  border-color: var(--purple);
+}
+
+.game-controls {
+  font-size: 12px;
+  color: var(--text-dim);
+  text-align: center;
+  line-height: 1.8;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 500px) {
+  nav { padding: 0 12px; }
+  .nav-btn { padding: 12px 10px; font-size: 11px; }
+  .nav-logo { font-size: 15px; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .profile-name { font-size: 22px; }
+  .profile-stats { gap: 24px; }
+}
